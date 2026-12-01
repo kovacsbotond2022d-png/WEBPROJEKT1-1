@@ -44,9 +44,21 @@ test("get all error", async () => {
     jest.spyOn(console, "error").mockImplementation(() => {});
     const res = createMockResponse();
     const result = await TermekController.getAll({ params: {} }, res);
-    
+
     expect(termekModelMock.getAll).toHaveBeenCalledTimes(1);
     expect(termekModelMock.getAll).toHaveBeenCalledWith();
     expect(res.status).toHaveBeenCalledWith(500);
     expect(res.json).toHaveBeenCalledWith({ error: "Hiba történt a termékek lekérése során." });
+});
+
+test("get by id error", async () => {
+    termekModelMock.getById.mockRejectedValue(new Error("Database error"));
+    jest.spyOn(console, "error").mockImplementation(() => {});
+    const res = createMockResponse();
+    const req = { params: { id: 1 } };
+    const result = await TermekController.getById(req, res);
+    expect(termekModelMock.getById).toHaveBeenCalledTimes(1);
+    expect(termekModelMock.getById).toHaveBeenCalledWith(1);
+    expect(res.status).toHaveBeenCalledWith(500);
+    expect(res.json).toHaveBeenCalledWith({ error: "Hiba történt a termék lekérése során." });
 });
