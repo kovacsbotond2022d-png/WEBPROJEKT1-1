@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@jest/globals": "^30.5.2",
+    "jest": "^30.5.2"
+  }
+}
